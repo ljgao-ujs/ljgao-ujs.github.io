@@ -1,3 +1,5 @@
+const pageIsEnglish = document.documentElement.lang === 'en';
+const uiText = (zh, en) => pageIsEnglish ? en : zh;
 const paperList = document.querySelector('#paper-list');
 const paperCount = document.querySelector('#paper-count');
 function renderPublications(filter = 'all') {
@@ -29,14 +31,14 @@ function renderPublications(filter = 'all') {
       if (author.corresponding && author.name === 'Lijian Gao') {
         const marker = document.createElement('sup');
         marker.textContent = '*';
-        marker.title = '通讯作者';
-        marker.setAttribute('aria-label', '通讯作者');
+        marker.title = uiText('通讯作者', 'Corresponding author');
+        marker.setAttribute('aria-label', uiText('通讯作者', 'Corresponding author'));
         role.append(marker);
       }
     });
     const details = document.createElement('details');
     const summary = document.createElement('summary');
-    summary.textContent = '论文摘要';
+    summary.textContent = uiText('论文摘要', 'Abstract');
     const abstract = document.createElement('p');
     abstract.className = 'paper-abstract';
     abstract.lang = 'en';
@@ -45,10 +47,10 @@ function renderPublications(filter = 'all') {
     const search = document.createElement('a');
     search.className = 'paper-link';
     search.href = `https://scholar.google.com/scholar?q=${encodeURIComponent(paper.title)}`;
-    search.textContent = '学术检索';
+    search.textContent = uiText('学术检索', 'Google Scholar');
     search.target = '_blank';
     search.rel = 'noopener noreferrer';
-    search.setAttribute('aria-label', `学术检索：${paper.title}`);
+    search.setAttribute('aria-label', `${uiText('学术检索：', 'Google Scholar: ')}${paper.title}`);
     const actions = document.createElement('div');
     actions.className = 'paper-actions';
     actions.append(search);
@@ -56,17 +58,17 @@ function renderPublications(filter = 'all') {
       const code = document.createElement('a');
       code.className = 'paper-link paper-code';
       code.href = paper.codeUrl;
-      code.textContent = '源代码';
+      code.textContent = uiText('源代码', 'Source code');
       code.target = '_blank';
       code.rel = 'noopener noreferrer';
-      code.setAttribute('aria-label', `源代码：${paper.title}`);
+      code.setAttribute('aria-label', `${uiText('源代码：', 'Source code: ')}${paper.title}`);
       actions.append(code);
     }
     body.append(meta, title, role, details);
     article.append(year, body, actions);
     return article;
   }));
-  paperCount.textContent = `${papers.length} 篇论文`;
+  paperCount.textContent = uiText(`${papers.length} 篇论文`, `${papers.length} ${papers.length === 1 ? 'publication' : 'publications'}`);
 }
 renderPublications();
 document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
@@ -84,7 +86,7 @@ try { savedTheme = localStorage.getItem('academic-theme'); } catch {}
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 function setTheme(theme) {
   root.dataset.theme = theme;
-  themeButton.setAttribute('aria-label', theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+  themeButton.setAttribute('aria-label', theme === 'dark' ? uiText('切换浅色模式', 'Switch to light mode') : uiText('切换深色模式', 'Switch to dark mode'));
   themeButton.title = themeButton.getAttribute('aria-label');
 }
 setTheme(savedTheme || (systemTheme.matches ? 'dark' : 'light'));
@@ -99,13 +101,13 @@ const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 function closeMenu() {
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', '展开导航');
+  menuButton.setAttribute('aria-label', uiText('展开导航', 'Open navigation'));
   navigation.classList.remove('open');
 }
 menuButton.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+  menuButton.setAttribute('aria-label', open ? uiText('收起导航', 'Close navigation') : uiText('展开导航', 'Open navigation'));
   navigation.classList.toggle('open', open);
 });
 navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
@@ -133,3 +135,11 @@ for (let i = 0; i < 69; i++) {
   waveform.append(bar);
 }
 document.querySelector('#copyright-year').textContent = new Date().getFullYear();
+
+// Preserve the current section when switching languages.
+const languageLink = document.querySelector('.language-switch');
+function updateLanguageLink() {
+  if (languageLink) languageLink.href = `${pageIsEnglish ? 'index.html' : 'en.html'}${window.location.hash}`;
+}
+updateLanguageLink();
+window.addEventListener('hashchange', updateLanguageLink);
