@@ -16,6 +16,14 @@ window.publications = [
     abstractSource: 'https://doi.org/10.1631/FITEE.2400061'
   },
   {
+    year: 2025, venue: 'ICASSP', type: 'CONFERENCE', category: 'audio',
+    title: 'Global Enhanced Frame Prompt Tuning for Sound Event Detection',
+    role: '第二作者',
+    abstract: `Sound Event Detection (SED) often employs pre-trained models to address data scarcity issues. However, existing systems usually treat the pretrained models as frozen feature extractors, resulting in suboptimal efficiency, or fully fine-tune the pretrained models, which requires substantial computational resources. To fully leverage the knowledge from pretrained models, we propose a novel Global Enhanced Frame Prompt Tuning (GE-FPT) framework, providing global and local insights tailored for SED tasks. Additionally, Frame Prompt Tuning (FPT) is proposed in our GE-FPT to effectively explore local temporal information, i.e., temporal details and context, which is essential for SED tasks, and in particular, for precise event boundary detection. Extensive experiments claim that our approach significantly outperforms full fine-tuning methods while substantially reducing computational costs. Our system achieves new state-of-the-art results, with PSDS1/PSDS2 scores of 0.628/0.845 on the DCASE2023 Challenge Task4 dataset. The source code is publicly available.`,
+    abstractSource: 'https://doi.org/10.1109/ICASSP49660.2025.10889807',
+    codeUrl: 'https://github.com/oldtown11/sound-event-detection'
+  },
+  {
     year: 2024, venue: 'IEEE/ACM TASLP', type: 'JOURNAL', category: 'audio',
     title: 'On Local Temporal Embedding for Semi-Supervised Sound Event Detection',
     role: '第一作者',
@@ -27,6 +35,7 @@ window.publications = [
     title: 'Joint-Former: Jointly Regularized and Locally Down-sampled Conformer for Semi-supervised Sound Event Detection',
     role: '第一作者',
     abstract: `Semi-supervised Sound Event Detection (SSED) is to recognize the categories of events and mark their onset and offset times using a small amount of weakly-labeled and a large-scale of unlabeled data. To exploit unlabeled data effectively and reduce over-fitting, regularization techniques play a critical role in SSED. In this paper, we proposed a novel jointly regularized and locally down-sampled Conformer (Joint-Former) model for SSED. Joint-Former first locally down-samples the spectrogram and learns the token representations with high temporal resolution and low computational cost. Then, Joint-Former effectively exploits unlabelled data in SSED by integrating Mean-Teacher and Masked Spectrogram Modeling using joint regularization through a multitask learning framework. Extensive experiments on DCASE 2019, DCASE 2020, and DCASE 2021 task4 SSED datasets show that Joint-Former greatly outperformed existing methods.`,
+    abstractSource: 'https://doi.org/10.21437/Interspeech.2023-344',
     codeUrl: 'https://github.com/mastergofujs/Joint-Former'
   },
   {
@@ -36,6 +45,13 @@ window.publications = [
     abstract: `In Weakly-supervised Sound Event Detection (WSED), the ground truth of training data contains the presence or absence of each sound event only at the clip-level (i.e., no frame-level annotations). Recently, WSED has been formulated under the multi-instance learning framework, and a critical component within this formulation is the design of the temporal pooling function. In this paper, we propose an adaptive hierarchical pooling (HiPool) for WSED, which combines the advantages of max pooling in audio tagging and weighted average pooling in audio localization through a novel hierarchical structure and learns event-wise optimal pooling functions through continuous relaxation-based joint optimization. Extensive experiments on benchmark datasets show that HiPool outperforms the current pooling methods and greatly improves the performance of WSED. HiPool also has great generality - ready to be plugged into any WSED models.`,
     abstractSource: 'https://doi.org/10.1145/3503161.3548097',
     codeUrl: 'https://github.com/mastergofujs/HiPool'
+  },
+  {
+    year: 2022, venue: 'ICASSP', type: 'CONFERENCE', category: 'audio',
+    title: 'Efficient Monaural Speech Separation with Multiscale Time-Delay Sampling',
+    role: '第二作者',
+    abstract: `Recently, the segmented sample-level modeling approach based on Dual-Path Recurrent Neural Network (DPRNN) has been proved to be effective in Monaural Speech Separation (MSS). Many dual-path networks such as Dual-Path Transformer Network (DPTNet), with a series of improvements to DPRNN, have also improved the separation performance since these methods are effective to process long sequences. However, the receptive fields of these methods are fixed during local and global features learning, which makes it difficult to capture different scale local and global information in long sequences. In this paper, we propose a novel Multiscale Time-Delay Sampling method (MTDS) for the dual-path networks in MSS to learn sequence features from fine to coarse by multiscale time-delay sampling, which effectively integrates different scale local and global information for long sequences. Our experiments on the notable benchmark WSJ0-2mix data corpus result in 21.7dB SDRi and 21.5dB SI-SNRi, which obviously outperforms the state-of-the-arts without data augmentation.`,
+    abstractSource: 'https://doi.org/10.1109/ICASSP43922.2022.9746882'
   },
   {
     year: 2021, venue: 'ACM Multimedia', type: 'CONFERENCE', category: 'audio',
