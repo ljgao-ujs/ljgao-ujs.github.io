@@ -20,7 +20,20 @@ function renderPublications(filter = 'all') {
     title.textContent = paper.title;
     const role = document.createElement('p');
     role.className = 'paper-role';
-    role.textContent = `高利剑 · ${paper.role}`;
+    role.lang = 'en';
+    paper.authors.forEach((author, index) => {
+      if (index) role.append(document.createTextNode(', '));
+      const name = document.createElement(author.name === 'Lijian Gao' ? 'strong' : 'span');
+      name.textContent = author.name;
+      role.append(name);
+      if (author.corresponding && author.name === 'Lijian Gao') {
+        const marker = document.createElement('sup');
+        marker.textContent = '*';
+        marker.title = '通讯作者';
+        marker.setAttribute('aria-label', '通讯作者');
+        role.append(marker);
+      }
+    });
     const details = document.createElement('details');
     const summary = document.createElement('summary');
     summary.textContent = '论文摘要';

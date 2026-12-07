@@ -47,3 +47,6 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.cursor-spectrum-trail,.sound-ripple{display:none!important}.research-card{transform:none!important}.art-orbits,.waveform{translate:none!important}}
 @media print{.reading-progress,.cursor-spectrum-trail,.sound-ripple{display:none!important}}
 @media print{.site-header,.sound-art,.hero-buttons,.hero-topics,.publication-toolbar,.paper-link,.theme-toggle,.site-footer>a{display:none}.section-shell{max-width:none;padding:20px 0}.hero{display:block;padding-top:0}.hero h1{font-size:30px}.hero h1>span{font-size:38px}.hero-statement{font-size:20px}.research-grid{grid-template-columns:repeat(3,1fr)}body{background:white;color:black;font-size:11pt}.paper,.research-card,.timeline article{break-inside:avoid}.paper details{display:none}.contact-section{background:none}.experience-section{display:block}.experience-aside{margin-top:30px}a{color:inherit}.hero-description{max-width:none}}
+
+/* Full author lists, with the homepage owner emphasized. */
+.paper-role{overflow-wrap:anywhere;line-height:1.8}.paper-role strong{font-weight:700;color:var(--text)}.paper-role sup{font-size:.8em;color:var(--green);margin-left:1px}
