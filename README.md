@@ -47,3 +47,5 @@
 声波图为原创概念插画，不是实验数据。未放置不确定身份的照片。尚未配置个人 Scholar ID、ORCID 或简历下载，避免无效链接。
 
 当前网页以中文为主，英文用于姓名、论文与栏目辅助标识。
+
+论文作者按原文顺序完整列出，Lijian Gao 加粗；仅在本人担任通讯作者时在姓名后标记 `*`，不展示作者排名标签。已补充 ICASSP 2025 的 GE-FPT 和 ICASSP 2022 的 MTDS；INTERSPEECH 2023 的 Joint-Former 保留为独立条目。GE-FPT 摘要核对公开学术索引中的出版社摘要记录，代码入口为作者仓库 https://github.com/oldtown11/sound-event-detection（当前公开部分实现）；MTDS 摘要核对 IEEE Xplore，未核实代码仓库。
